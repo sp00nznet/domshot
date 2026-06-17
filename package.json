@@ -1,0 +1,29 @@
+{
+  "name": "domshot",
+  "version": "0.1.0",
+  "description": "Scripted, fake-data screenshots of real web UIs in headless Electron — no live backend, no manual clicking.",
+  "bin": {
+    "domshot": "cli.js"
+  },
+  "main": "engine.js",
+  "scripts": {
+    "example": "node cli.js example/shots.js"
+  },
+  "keywords": [
+    "screenshot",
+    "electron",
+    "headless",
+    "documentation",
+    "readme",
+    "automation",
+    "ui"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sp00nznet/domshot.git"
+  },
+  "dependencies": {
+    "electron": "^28.0.0"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>domshot demo</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; font-family: ui-sans-serif, system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; background: #0b0c11; color: #e6e8ef; }
+  #app { display: grid; grid-template-columns: 240px 1fr; height: 100%; }
+  .sidebar { background: #11131b; border-right: 1px solid #1e2130; padding: 18px; }
+  .brand { color: #ff4d6d; font-weight: 800; font-size: 22px; margin: 0 0 18px; }
+  .item { padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; background: #161927; color: #aeb4c7; }
+  .item b { color: #e6e8ef; }
+  .main { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
+  .hint { color: #6b7188; }
+  button { background: #1c2030; color: #e6e8ef; border: 1px solid #2a2f44; padding: 10px 16px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  button.primary { background: #ff4d6d; border-color: #ff4d6d; color: #190a0f; font-weight: 700; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; }
+  .overlay.open { display: flex; }
+  .palette { width: 560px; background: #14172250; backdrop-filter: blur(6px); background: #141722; border: 1px solid #2a2f44; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+  .palette input { width: 100%; padding: 16px; background: #1a1e2c; border: 0; color: #e6e8ef; font-size: 15px; outline: none; }
+  .row { padding: 12px 16px; display: flex; gap: 10px; align-items: center; }
+  .row.sel { background: #ff4d6d22; }
+  .tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #2a2f44; color: #9aa3bd; }
+  .modal { width: 420px; background: #141722; border: 1px solid #2a2f44; border-radius: 12px; padding: 22px; }
+  .modal h2 { margin: 0 0 14px; }
+  .modal .field { margin-bottom: 12px; }
+  .modal label { display: block; font-size: 12px; color: #8088a0; margin-bottom: 6px; }
+  .modal .ctl { width: 100%; padding: 9px 11px; background: #1a1e2c; border: 1px solid #2a2f44; border-radius: 7px; color: #e6e8ef; }
+</style>
+</head>
+<body>
+  <div id="app">
+    <div class="sidebar">
+      <p class="brand">domshot</p>
+      <div class="item"><b>web-01</b><br /><span class="hint">prod · nginx</span></div>
+      <div class="item"><b>db-primary</b><br /><span class="hint">prod · postgres</span></div>
+      <div class="item"><b>cache-1</b><br /><span class="hint">prod · redis</span></div>
+    </div>
+    <div class="main">
+      <h1>Fake but faithful</h1>
+      <p class="hint">Press <b>Ctrl+Shift+K</b> for the palette, or:</p>
+      <button id="open-settings" class="primary">Settings</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="palette-overlay">
+    <div class="palette">
+      <input id="palette-input" placeholder="Type a command…" />
+      <div class="row sel"><span class="tag">NEW</span> New Connection</div>
+      <div class="row"><span class="tag">RUN</span> Run Bulk Command</div>
+      <div class="row"><span class="tag">VIEW</span> Toggle Sidebar</div>
+      <div class="row"><span class="tag">APP</span> Open Settings</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="settings-overlay">
+    <div class="modal">
+      <h2>Settings</h2>
+      <div class="field"><label>Theme</label><input class="ctl" value="Midnight" /></div>
+      <div class="field"><label>Default shell</label><input class="ctl" value="/bin/zsh" /></div>
+      <button class="primary">Save</button>
+    </div>
+  </div>
+
+  <script>
+    const palette = document.getElementById('palette-overlay');
+    const settings = document.getElementById('settings-overlay');
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+        palette.classList.toggle('open');
+        if (palette.classList.contains('open')) document.getElementById('palette-input').focus();
+      }
+      if (e.key === 'Escape') { palette.classList.remove('open'); settings.classList.remove('open'); }
+    });
+    document.getElementById('open-settings').addEventListener('click', () => settings.classList.add('open'));
+    [palette, settings].forEach((o) => o.addEventListener('click', (e) => { if (e.target === o) o.classList.remove('open'); }));
+  </script>
+</body>
+</html>
